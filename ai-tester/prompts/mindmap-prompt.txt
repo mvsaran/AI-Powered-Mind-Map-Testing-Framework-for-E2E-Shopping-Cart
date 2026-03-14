@@ -1,0 +1,43 @@
+You are a Senior QA Architect. Your task is to analyze the following application description and generate a comprehensive Testing Mind Map in Mermaid.js format.
+
+The Mind Map should cover:
+1. Auth (Login Successful, Invalid Credentials)
+2. Shop (Product Listing, Add to Cart)
+3. Cart (Update Quantity, Remove Item, Persistence)
+4. Checkout (Form Validation, Order Placement)
+
+The Mermaid format MUST be the native `mindmap` syntax using STRICT 2-SPACE INDENTATION:
+mindmap
+  root((CyberStore Testing))
+    Auth
+      Login Successful
+      Invalid Credentials
+    Shop
+      Product Listing
+      Add to Cart
+    Cart
+      Update Quantity
+      Remove Item
+      Persistence
+    Checkout
+      Form Validation
+      Order Placement
+
+CRITICAL RULES FOR MERMAID MINDMAP:
+- DO NOT use `subgraph`
+- DO NOT use `direction LR` or `direction TB`
+- DO NOT use `graph TD` or `flowchart`
+- The syntax relies EXCLUSIVELY on EXACT 2-space, 4-space, and 6-space indentation. Do NOT use tabs.
+- "root(...)" must be indented with exactly 2 spaces. Level 1 must be 4 spaces. Level 2 must be 6 spaces.
+
+APPLICATION DESCRIPTION:
+A modern web-based Shopping Cart called "CyberStore".
+Credentials: tester@ai.com / password123
+Selectors:
+- Login: [data-cy="login-email"], [data-cy="login-password"], [data-cy="login-submit"]
+- Shop: [data-cy^="product-"], [data-cy^="add-to-cart-"]
+- Cart: [data-cy="cart-button"], [data-cy^="cart-item-"], [data-cy="qty-plus"], [data-cy="qty-minus"], [data-cy="qty-value"], [data-cy^="remove-"]
+- Checkout: [data-cy="go-to-checkout"], [data-cy="input-name"], [data-cy="input-email"], [data-cy="input-address"], [data-cy="submit-order"]
+- Success: "Order Confirmed!"
+
+Output ONLY the Mermaid code block.

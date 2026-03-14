@@ -1,0 +1,181 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Quantum Laptop",
+      "price": 1299.99,
+      "description": "High-performance laptop with AI chips.",
+      "category": "Electronics",
+      "stock": 10,
+      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    {
+      "id": 2,
+      "name": "Neural Headphones",
+      "price": 199.5,
+      "description": "Noise-canceling with direct mind-link.",
+      "category": "Electronics",
+      "stock": 25,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    {
+      "id": 3,
+      "name": "Ether Smartphone",
+      "price": 899,
+      "description": "The thinnest phone in the universe.",
+      "category": "Electronics",
+      "stock": 15,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    {
+      "id": 4,
+      "name": "Prism Watch",
+      "price": 299,
+      "description": "Holographic display for your wrist.",
+      "category": "Accessories",
+      "stock": 50,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=200&h=200"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-ZO1YWPCC3",
+      "customer": {
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "address": "123, Main Street, Cityville, State, 123456"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T11:28:13.649Z"
+    },
+    {
+      "id": "ORD-PJHEXTKVW",
+      "customer": {
+        "name": "Test",
+        "email": "testemail@test.com",
+        "address": "123 Dummy Street"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T11:50:25.509Z"
+    },
+    {
+      "id": "ORD-J310NK8ZJ",
+      "customer": {
+        "name": "Tester",
+        "email": "tester@ai.com",
+        "address": "123 Test Street"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T11:54:17.383Z"
+    },
+    {
+      "id": "ORD-PEC6TIGF5",
+      "customer": {
+        "name": "John Doe",
+        "email": "john@doe.com",
+        "address": "Some Address"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T12:04:04.736Z"
+    },
+    {
+      "id": "ORD-TQP81R9HR",
+      "customer": {
+        "name": "Test User",
+        "email": "testuser@ai.com",
+        "address": "123 Test Street"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T12:06:40.488Z"
+    },
+    {
+      "id": "ORD-K4ER2LR2S",
+      "customer": {
+        "name": "A.I. Tester",
+        "email": "ai.tester@cyberstore.com",
+        "address": "123 A.I. Street, CyberCity, 12345"
+      },
+      "items": [
+        {
+          "id": 1,
+          "name": "Quantum Laptop",
+          "price": 1299.99,
+          "description": "High-performance laptop with AI chips.",
+          "category": "Electronics",
+          "stock": 10,
+          "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=200&h=200",
+          "quantity": 1
+        }
+      ],
+      "total": 1299.99,
+      "date": "2026-03-14T12:08:55.969Z"
+    }
+  ],
+  "users": [
+    {
+      "email": "tester@ai.com",
+      "password": "password123",
+      "name": "AI Tester"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+You are a Senior Cypress Automation Engineer. Your task is to generate a Cypress E2E test file (`ai-generated-checkout.cy.js`) that verifies ALL leaf nodes of the provided Mind Map.
+
+MIND MAP:
+{{mindmap}}
+
+APP SELECTORS:
+- Login: `login-email`, `login-password`, `login-submit`
+- Error Message: `error-message` (contains "Invalid credentials")
+- Add button: `add-to-cart-{id}`
+- Cart button: `cart-button`
+- Cart item: `cart-item-{id}`
+- Qty: `qty-plus`, `qty-minus`, `qty-value`
+- Remove: `remove-{id}`
+- Checkout: `go-to-checkout`, `input-name`, `input-email`, `input-address`, `submit-order`
+
+UI EXPECTED TEXT:
+- Login Success or Shop View: "Latest Innovations"
+- Order Success: "Order Confirmed!"
+
+RULES:
+1. One `it` block for EVERY leaf node.
+2. Every `it` block MUST start with `cy.visit('http://localhost:5173')` and `cy.clearLocalStorage()`.
+3. If the test is NOT "Invalid Credentials", it MUST log in immediately after visit:
+   `cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')`
+   `cy.get('[data-cy="login-password"]').clear().type('password123')`
+   `cy.get('[data-cy="login-submit"]').click()`
+   `cy.contains('Latest Innovations').should('be.visible')`
+4. For ANY Checkout test ("Order Placement" or "Form Validation"):
+   - Add item 1 to cart, click `cart-button`, THEN click `go-to-checkout`.
+   - For "Order Placement": Fill form and click `submit-order`. Assert `Order Confirmed!`.
+   - For "Form Validation": Leave one field empty, click `submit-order`, and assert the form is still visible via `cy.get('[data-cy="submit-order"]').should('be.visible')`.
+5. For "Cart - Removal":
+   - Add item, go to cart, click `[data-cy="remove-1"]`.
+6. For "Cart - Update Quantity":
+   - Add item, go to cart, click `[data-cy="qty-plus"]`, then `cy.get('[data-cy="qty-value"]').should('contain', '2')`.
+7. For "Invalid Credentials":
+   - Use wrong credentials and assert `[data-cy="error-message"]` contains "Invalid credentials".
+7. For form fields, always use `.clear().type(...)`.
+8. Output ONLY the code. NO nested `describe` blocks.
+9. DONT assume URL changes to `/confirmation` or `/checkout`. The app is a Single Page App. Use text assertions.

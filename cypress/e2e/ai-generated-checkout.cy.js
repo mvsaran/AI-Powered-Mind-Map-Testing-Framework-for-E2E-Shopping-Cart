@@ -1,0 +1,92 @@
+//  ai-generated-checkout.cy.js
+
+it('Login Successful', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.contains('Latest Innovations').should('be.visible')
+})
+
+it('Invalid Credentials', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('wrong@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('badpassword123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="error-message"]').should('contain', 'Invalid credentials')
+})
+
+it('Product Listing Visible', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.contains('Latest Innovations').should('be.visible')
+})
+
+it('Add Product to Cart', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="add-to-cart-1"]').click()
+  cy.get('[data-cy="cart-button"]').click()
+  cy.get('[data-cy="cart-item-1"]').should('be.visible')
+})
+
+it('Update Quantity', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="add-to-cart-1"]').click()
+  cy.get('[data-cy="cart-button"]').click()
+  cy.get('[data-cy="qty-plus"]').click()
+  cy.get('[data-cy="qty-value"]').should('contain', '2')
+})
+
+it('Remove Item from Cart', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="add-to-cart-1"]').click()
+  cy.get('[data-cy="cart-button"]').click()
+  cy.get('[data-cy="remove-1"]').click()
+  cy.get('[data-cy="cart-item-1"]').should('not.exist')
+})
+
+it('Checkout Form Validation', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="add-to-cart-1"]').click()
+  cy.get('[data-cy="cart-button"]').click()
+  cy.get('[data-cy="go-to-checkout"]').click()
+  cy.get('[data-cy="submit-order"]').click()
+  cy.get('[data-cy="submit-order"]').should('be.visible')
+})
+
+it('Order Placement', () => {
+  cy.visit('http://localhost:5173')
+  cy.clearLocalStorage()
+  cy.get('[data-cy="login-email"]').clear().type('tester@ai.com')
+  cy.get('[data-cy="login-password"]').clear().type('password123')
+  cy.get('[data-cy="login-submit"]').click()
+  cy.get('[data-cy="add-to-cart-1"]').click()
+  cy.get('[data-cy="cart-button"]').click()
+  cy.get('[data-cy="go-to-checkout"]').click()
+  cy.get('[data-cy="input-name"]').clear().type('A.I. Tester')
+  cy.get('[data-cy="input-email"]').clear().type('ai.tester@cyberstore.com')
+  cy.get('[data-cy="input-address"]').clear().type('123 A.I. Street, CyberCity, 12345')
+  cy.get('[data-cy="submit-order"]').click()
+  cy.contains('Order Confirmed!').should('be.visible')
+})

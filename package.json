@@ -1,0 +1,32 @@
+{
+  "name": "ai-powered-mindmap-testing",
+  "version": "1.0.0",
+  "description": "AI-Powered Mind Map Testing for E2E Shopping Cart",
+  "main": "index.js",
+  "scripts": {
+    "start:app": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "start:server": "node app/server/index.js",
+    "start:client": "npm run dev --prefix app/client",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "ai:gen-map": "node ai-tester/scripts/generate-mindmap.js",
+    "ai:gen-tests": "node ai-tester/scripts/generate-tests.js",
+    "ai:report": "node ai-tester/scripts/generate-report.js",
+    "ai:full-demo": "npm run ai:gen-map && npm run ai:gen-tests && npm run cypress:run && npm run ai:report"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1",
+    "openai": "^4.20.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cypress": "^13.6.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
